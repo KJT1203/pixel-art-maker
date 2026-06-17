@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Pad — a tiny pixel art maker</title>
+  <meta name="description" content="A small, fast pixel art maker you can run right in the browser. Draw, fill, erase, and export your art as a PNG." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true"></span>
+      <div>
+        <h1>Pixel Pad</h1>
+        <p class="tagline">tiny pixel art maker</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="undo" class="btn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+      <button id="redo" class="btn" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="save" class="btn" title="Save to this browser">Save</button>
+      <button id="load" class="btn" title="Load your saved drawing">Load</button>
+      <button id="clear" class="btn btn-warn" title="Clear the canvas">Clear</button>
+      <button id="download" class="btn btn-accent" title="Download as PNG">Download PNG</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Tools -->
+    <aside class="panel tools" aria-label="Tools">
+      <h2 class="panel-title">Tools</h2>
+      <div class="tool-grid">
+        <button class="tool is-active" data-tool="pencil" title="Pencil (B)">
+          <span class="tool-icon">✏️</span><span class="tool-label">Pencil</span>
+        </button>
+        <button class="tool" data-tool="eraser" title="Eraser (E)">
+          <span class="tool-icon">🧽</span><span class="tool-label">Eraser</span>
+        </button>
+        <button class="tool" data-tool="fill" title="Fill bucket (G)">
+          <span class="tool-icon">🪣</span><span class="tool-label">Fill</span>
+        </button>
+        <button class="tool" data-tool="picker" title="Eyedropper (I)">
+          <span class="tool-icon">💧</span><span class="tool-label">Pick</span>
+        </button>
+      </div>
+
+      <h2 class="panel-title">Canvas size</h2>
+      <div class="size-grid">
+        <button class="size" data-size="8">8×8</button>
+        <button class="size is-active" data-size="16">16×16</button>
+        <button class="size" data-size="24">24×24</button>
+        <button class="size" data-size="32">32×32</button>
+      </div>
+
+      <label class="toggle">
+        <input type="checkbox" id="gridToggle" checked />
+        <span>Show grid lines</span>
+      </label>
+    </aside>
+
+    <!-- Canvas -->
+    <section class="stage">
+      <div id="canvas" class="canvas show-grid" role="application" aria-label="Pixel drawing canvas"></div>
+      <p class="hint">Click or drag to draw • <kbd>B</kbd> pencil <kbd>E</kbd> eraser <kbd>G</kbd> fill <kbd>I</kbd> pick</p>
+    </section>
+
+    <!-- Colors -->
+    <aside class="panel colors" aria-label="Colors">
+      <h2 class="panel-title">Color</h2>
+      <div class="current-color">
+        <input type="color" id="colorPicker" value="#5b8cff" aria-label="Pick a custom color" />
+        <code id="colorHex">#5B8CFF</code>
+      </div>
+
+      <h2 class="panel-title">Palette</h2>
+      <div id="palette" class="swatches"></div>
+
+      <h2 class="panel-title">Recent</h2>
+      <div id="recent" class="swatches recent"></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Made for fun • runs entirely in your browser • nothing is uploaded</span>
+  </footer>
+
+  <a id="downloadLink" hidden aria-hidden="true"></a>
+  <script src="script.js"></script>
+</body>
+</html>
